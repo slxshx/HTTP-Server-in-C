@@ -1,7 +1,9 @@
 #include <stdio.h>
+#include <parser.h>
 
 int main(void)
 {
-	printf("HTTP-Server in C\n");
+	int num = fnc();
+	printf("%d",num);
 	return 0;
 }
