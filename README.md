@@ -22,8 +22,54 @@ This project follows the Red-Green-Refactor cycle of Test-Driven Development. Fe
 | `tests/` | Automated tests |
 | `build/` | Generated build artifacts (not tracked by Git) |
 
+## Prerequisites
+
+- Clang
+- GNU Make
+- A C17-compatible development environment
+
+The project is currently developed and tested on macOS (ARM64). Linux compatibility will be verified through continuous integration.
+
+## Building the Project
+
+Compile and link the application:
+
+`make`
+
+Run the executable:
+
+`./build/http-server`
+
+Remove all generated build artifacts:
+
+`make clean`
+
+## Build System
+
+The project uses a custom Make-based build system with the following features:
+
+- C17 language standard.
+- Compiler warnings enabled.
+- Automatic source file discovery.
+- Separate compilation and linking.
+- Incremental builds.
+- Automatic build directory creation.
+- Automatic header dependency tracking.
+- Handling of removed or renamed header files.
+- Centralized compiler configuration.
+- Dedicated clean target.
+
+## Development Roadmap
+
+### Milestone 0 – Project Foundation
+
+- [x] Bootstrap project structure
+- [x] Implement build system
+- [ ] Implement testing environment
+- [ ] Set up continuous integration
+
 ## Project Status
 
 **Early development – Project Foundation**
 
-The project is currently in its initial setup phase. The build system, testing environment, and CI pipeline are planned as the next steps.
+The project structure and build system have been established. The next step is to implement an automated testing environment before developing the actual HTTP server functionality.

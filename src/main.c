@@ -1,9 +1,7 @@
 #include <stdio.h>
-#include <parser.h>
 
 int main(void)
 {
-	int num = fnc();
-	printf("%d",num);
+	printf("%s", "Hallo Welt!");
 	return 0;
 }
