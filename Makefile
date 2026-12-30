@@ -6,10 +6,11 @@ TEST_SRCS := $(wildcard tests/*.c)
 OBJS := $(patsubst src/%.c,build/%.o,$(SRCS))
 TEST_OBJS := $(patsubst tests/%.c,build/%.o,$(TEST_SRCS))
 DEPS := $(patsubst build/%.o,build/%.d,$(OBJS) $(TEST_OBJS))
+CORE_OBJS := $(filter-out build/main.o, $(OBJS))
 
 build/http-server: $(OBJS)
 	$(CC) $^ -o $@
-build/test-runner: $(TEST_OBJS)
+build/test-runner: $(TEST_OBJS) $(CORE_OBJS)
 	$(CC) $^ -o $@
 build/%.o: src/%.c Makefile | build/
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
